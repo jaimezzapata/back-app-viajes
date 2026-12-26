@@ -92,7 +92,7 @@ app.use((err, req, res, next) => {
 const currencyApiService = require('./src/services/currencyApi.service');
 const keepAliveService = require('./src/services/keepAlive.service');
 
-if (process.env.NODE_ENV !== 'test') {
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(` Servidor de App de Viajes corriendo en http://localhost:${PORT}`);
     console.log(` Endpoint de supervivencia activo en http://localhost:${PORT}/ping`);
